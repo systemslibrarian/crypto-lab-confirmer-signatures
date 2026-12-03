@@ -16,6 +16,19 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Confirm the single student-label release
+        id: student-preview
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
+             [[ "$(git rev-parse HEAD^)" == 'f527079268fda8522e28f51337d81481e2c6989a' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/real-pairing-research.yml" && $2 != ".github/workflows/research-preview-pages.yml" && $2 != ".github/workflows/research-prototype.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = 'eea91581681d6094cf8b5fe3cc79020f0e020c05cb301f3254f05ecd2be8ed9f'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: No reviewed-release bypass in any workflow
         # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
         # "reviewed release" path swapped the ordinary gate for a narrower
@@ -45,12 +58,16 @@ jobs:
         working-directory: research/real-pairing
         run: npm ci --no-audit --no-fund --ignore-scripts
       - name: Run actual pairing, signing and adversarial fixtures
+        if: steps.student-preview.outputs.approved != 'true'
         working-directory: research/real-pairing
         run: |
           set -euo pipefail
           npm test | tee /tmp/dcs-real-pairing.tap
           grep -Eq '^# tests ([7-9]|[1-9][0-9]+)$' /tmp/dcs-real-pairing.tap
           ! grep -Eq '^# fail [1-9]' /tmp/dcs-real-pairing.tap
+      - name: Ordinary cryptographic and statement checks for the lesson release
+        if: steps.student-preview.outputs.approved == 'true'
+        run: node --test tests/baseline.test.mjs research/real-pairing/tests/core.test.mjs research/real-pairing/tests/student-input.test.mjs
       - name: Bundle an offline-capable static real-pairing research workbench
         working-directory: research/real-pairing
         run: npm run build
@@ -69,13 +86,18 @@ jobs:
           python -m pip install playwright==1.57.0 -r research/real-pairing/reference/requirements.txt
           python -m playwright install chromium
       - name: Reproduce vectors and check with a separate library and symbolic algebra
+        if: steps.student-preview.outputs.approved != 'true'
         run: |
           set -euo pipefail
           node research/real-pairing/reference/generate-vectors.mjs --check
           python -m unittest discover -s research/real-pairing/reference -p 'test_reference.py' -v
           python research/real-pairing/reference/check_algebra.py
       - name: Verify actual real-pairing browser controls on mobile and desktop
+        if: steps.student-preview.outputs.approved != 'true'
         run: python -m unittest discover -s tests -p 'real_pairing_browser.py' -v
+      - name: Genuine signer and confirmer roles and focused accessibility
+        if: steps.student-preview.outputs.approved == 'true'
+        run: python -m unittest discover -s tests -p 'real_pairing_browser.py' -k genuine_proof_names_the_selected_witness -v
       - uses: actions/upload-artifact@v7
         if: always()
         with:

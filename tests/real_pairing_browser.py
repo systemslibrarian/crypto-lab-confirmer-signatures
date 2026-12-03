@@ -126,6 +126,36 @@ class RealPairingBrowser(unittest.TestCase):
                 finally:
                     page.screenshot(path=str(ROOT/f'test-results/dcs-real-pairing-{width}-final.png'),full_page=True)
                     page.close()
+    def test_genuine_proof_names_the_selected_witness(self):
+        for width in (390, 1360):
+            with self.subTest(width=width):
+                page = self.browser.new_page(viewport={'width': width, 'height': 900})
+                try:
+                    page.goto(self.origin)
+                    page.locator('#mode-explore').click()
+                    page.locator('#message').fill('Library classroom notice')
+                    page.locator('#issue').click()
+                    expect(page.locator('#issue-status')).to_contain_text('Signed and encrypted')
+                    page.locator('#dv-key').click()
+                    expect(page.locator('#dv-key-status')).to_contain_text('registration check')
+                    proof = page.locator('#dv-prove')
+                    status = page.locator('#dv-status')
+                    verdict = page.locator('#dv-witness-verdict')
+                    for role, actor in (('confirmer', 'Carol'), ('signer', 'Alice')):
+                        page.locator('#dv-role').select_option(role)
+                        expect(verdict).to_have_text('Not created yet')
+                        expect(proof).to_have_text(f'{actor} proves it to you')
+                        proof.click()
+                        expect(verdict).to_have_text('Your verifier: ACCEPTED')
+                        expect(status).to_contain_text(f'Accepted {actor}')
+                        expect(page.locator('#dv-math')).to_contain_text(f'PROOF MADE BY {actor.upper()}')
+                    page.add_script_tag(path=str(ROOT/'research/real-pairing/node_modules/axe-core/axe.min.js'))
+                    result = page.evaluate("""async () => await axe.run('#dv-panel',
+                        {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa']}})""")
+                    self.assertEqual(result['violations'], [], json.dumps(result['violations'], indent=2))
+                finally:
+                    page.close()
+
     def test_designated_verifier_chapter_both_origins_observer_and_public_contrast(self):
         """A-D-09: one verifier accepts a proof from Alice AND one the visitor forged."""
         for width in (390,1360):

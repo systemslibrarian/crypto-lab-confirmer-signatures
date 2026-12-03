@@ -75,9 +75,12 @@ export async function hashScalar(domain,...values){
  return BigInt('0x'+Array.from(hash,b=>b.toString(16).padStart(2,'0')).join(''))%Q;
 }
 export function messagePoint(message){
- if(typeof message!=='string'||message.trim().length===0||message.length>600||
-    /[\u0000-\u001f\u007f]/.test(message))
-   throw new TypeError('Use a short nonempty fictional statement');
+ if(typeof message!=='string'||message.trim().length===0)
+   throw new TypeError('Enter a nonempty fictional statement.');
+ if(/[\u0000-\u001f\u007f]/.test(message))
+   throw new TypeError('Use one line without line breaks, tabs or other control characters.');
+ if(message.length>600)
+   throw new TypeError('Use at most 600 UTF-16 code units.');
  return bls.G1.hashToCurve(utf8(message), {
   DST:'DCS_XIA2013_RESEARCH_BLS12381G1_XMD:SHA-256_SSWU_RO_'
  });

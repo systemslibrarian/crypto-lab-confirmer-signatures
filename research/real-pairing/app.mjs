@@ -28,18 +28,19 @@ function clearEve(){eve=null;eveCheck=null;liveCheck=null;
  $('eve-challenge').textContent='';$('live-challenge').textContent='';$('eve-math').textContent='No recording yet.';
  $('live-card').classList.remove('live-rejected');status('eve-status','Make your prediction first.');
 }
+function dvActor(){return $('dv-role').value==='confirmer'?'Carol':'Alice';}
 function clearDv({keepKey=false}={}){
  if(!keepKey)dvKey=null;
  dvWitnessProof=null;dvVerifierProof=null;dvPublicProof=null;
  $('dv-witness-verdict').textContent='Not created yet';
  $('dv-verifier-verdict').textContent='Not created yet';
- $('dv-witness-explain').textContent='Alice uses the branch secret. She cannot make this proof for a statement she cannot prove.';
+ $('dv-witness-explain').textContent=dvActor()+' can make this proof for a statement supported by the selected branch.';
  $('dv-verifier-explain').textContent='You use your verifier secret instead of any branch secret, and the same verifier accepts the result.';
  $('dv-witness-d').textContent='';$('dv-verifier-d').textContent='';
  $('dv-observer-text').textContent='nothing yet; no proof has been created.';
  $('dv-math').textContent='No designated proof yet.';
  if(!keepKey)status('dv-key-status','You have no verifier key yet. The proof will be addressed to it, and its secret is what lets you forge the same proof.');
- status('dv-status',dvKey?'Your verifier key is ready. Ask Alice for a proof, or make one yourself.':'Create a verifier key to begin.');
+ status('dv-status',dvKey?'Your verifier key is ready. Ask '+dvActor()+' for a proof, or make one yourself.':'Create a verifier key to begin.');
 }
 function retire(){issued=null;claim=null;chapter=0;unlocked=0;clearProof();clearEve();clearDv();actor(null);
  status('issue-status','Ready. No signed object has been created.');
@@ -76,6 +77,7 @@ function render(){
  $('download').disabled=busy||!lastExport;
  $('dv-key').disabled=busy||!issued;
  $('dv-role').disabled=busy;
+ $('dv-prove').textContent=dvActor()+' proves it to you';
  for(const id of ['dv-prove','dv-simulate','dv-false','dv-public','dv-public-forge'])$(id).disabled=busy||!issued||!dvKey;
  $('claim-display').textContent=issued?'Bob is checking: “'+claim+'”':'Create an agreement first.';
  $('original-message').textContent=issued?.publicData.message??'Create an agreement first.';
@@ -202,24 +204,25 @@ $('dv-key').onclick=()=>run('dv-key-status',async()=>{
  clearDv();dvKey=await createVerifierKey();actor('bob');
  status('dv-key-status','Your verifier key passed this lab\'s Schnorr/Fiat–Shamir registration check. Section 7 requires actual knowledge of the secret; this executable check is the lab\'s adaptation, not a security theorem.','pass');
  $('dv-observer-text').textContent='nothing yet; no proof has been created.';
- status('dv-status','Ask Alice for a proof, or make the same proof yourself.');
+ status('dv-status','Ask '+dvActor()+' for a proof, or make the same proof yourself.');
 });
 $('dv-role').onchange=()=>{clearDv({keepKey:true});render();};
 $('dv-prove').onclick=()=>run('dv-status',async()=>{
- actor(dvRole()==='confirmer'?'carol':'alice');
+ const prover=dvActor();
+ actor(prover.toLowerCase());
  try{dvWitnessProof=await proveWithWitness({publicData:dvData(),role:dvRole(),witness:dvWitness(),
    verifierPublicKey:dvKey.publicKey,context:DV_CONTEXT});}
  catch(e){dvWitnessProof=null;$('dv-witness-verdict').textContent='No proof was produced';
-  $('dv-witness-explain').textContent='An honest prover refuses a statement it cannot prove: '+e.message;
-  status('dv-status','Alice produced no proof. That refusal is not evidence of anything; you can still forge the proof yourself.','warn');return;}
+  $('dv-witness-explain').textContent=prover+' could not prove the statement: '+e.message;
+  status('dv-status',prover+' produced no proof. This refusal alone leaves the statement unresolved.','warn');return;}
  const verdict=await verifyDesignatedProof({publicData:dvData(),role:dvRole(),proof:dvWitnessProof,
   verifierPublicKey:dvKey.publicKey,context:DV_CONTEXT});
  $('dv-witness-verdict').textContent=verdict.accepted?'Your verifier: ACCEPTED':'Your verifier: REJECTED';
  $('dv-witness-explain').textContent=verdict.reason;
  $('dv-witness-d').textContent='d = 0x'+dvWitnessProof.d.toString(16).slice(0,24)+'…';
- dvShow(dvWitnessProof,'PROOF MADE BY ALICE, USING THE BRANCH SECRET');
+ dvShow(dvWitnessProof,'PROOF MADE BY '+prover.toUpperCase()+', USING THE '+dvRole().toUpperCase()+' KEY');
  await dvObserver(dvWitnessProof);
- status('dv-status',verdict.accepted?'Accepted. Now make the same proof yourself and compare.':'Rejected; inspect the values.',verdict.accepted?'pass':'reject');
+ status('dv-status',verdict.accepted?'Accepted '+prover+'’s proof. Now make the same proof yourself and compare.':'Rejected '+prover+'’s proof. Inspect the values.',verdict.accepted?'pass':'reject');
 });
 $('dv-simulate').onclick=()=>run('dv-status',async()=>{
  actor('bob');
@@ -252,7 +255,8 @@ $('dv-false').onclick=()=>run('dv-status',async()=>{
  status('dv-status','Accepted, for a statement Alice never signed. The transcript alone therefore does not establish the claim\'s truth to an outsider.','warn');
 });
 $('dv-public').onclick=()=>run('dv-status',async()=>{
- actor(dvRole()==='confirmer'?'carol':'alice');
+ const prover=dvActor();
+ actor(prover.toLowerCase());
  try{dvPublicProof=await provePublicTransferable({publicData:dvData(),role:dvRole(),witness:dvWitness(),context:DV_CONTEXT});}
  catch(e){dvPublicProof=null;status('dv-status','No public proof was produced: '+e.message,'warn');return;}
  const verdict=await verifyPublicTransferable({publicData:dvData(),role:dvRole(),proof:dvPublicProof,context:DV_CONTEXT});

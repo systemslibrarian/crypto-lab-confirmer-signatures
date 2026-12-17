@@ -78,6 +78,7 @@ function render(){
  $('dv-key').disabled=busy||!issued;
  $('dv-role').disabled=busy;
  $('dv-prove').textContent=dvActor()+' proves it to you';
+ $('dv-witness-tag').textContent='MADE BY '+dvActor().toUpperCase();
  for(const id of ['dv-prove','dv-simulate','dv-false','dv-public','dv-public-forge'])$(id).disabled=busy||!issued||!dvKey;
  $('claim-display').textContent=issued?'Bob is checking: “'+claim+'”':'Create an agreement first.';
  $('original-message').textContent=issued?.publicData.message??'Create an agreement first.';

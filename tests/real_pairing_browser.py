@@ -149,6 +149,7 @@ class RealPairingBrowser(unittest.TestCase):
                         expect(verdict).to_have_text('Your verifier: ACCEPTED')
                         expect(status).to_contain_text(f'Accepted {actor}')
                         expect(page.locator('#dv-math')).to_contain_text(f'PROOF MADE BY {actor.upper()}')
+                        expect(page.locator('#dv-witness-tag')).to_have_text(f'MADE BY {actor.upper()}')
                     page.add_script_tag(path=str(ROOT/'research/real-pairing/node_modules/axe-core/axe.min.js'))
                     result = page.evaluate("""async () => await axe.run('#dv-panel',
                         {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa']}})""")
@@ -183,7 +184,12 @@ class RealPairingBrowser(unittest.TestCase):
                     page.locator('#dv-prove').click()
                     expect(page.locator('#dv-witness-verdict')).to_have_text('Your verifier: ACCEPTED',timeout=60000)
                     witness_values=page.locator('#dv-math').text_content()
-                    self.assertIn('USING THE BRANCH SECRET',witness_values)
+                    # The label names the selected branch's own key (the witness), never the verifier secret.
+                    role=page.locator('#dv-role').input_value()
+                    actor={'confirmer':'CAROL','signer':'ALICE'}[role]
+                    self.assertIn(f'PROOF MADE BY {actor}, USING THE {role.upper()} KEY',witness_values)
+                    self.assertNotIn('VERIFIER SECRET',witness_values)
+                    expect(page.locator('#dv-witness-tag')).to_have_text(f'MADE BY {actor}')
                     # Origin 2: the visitor's own verifier secret, no branch secret at all.
                     page.locator('#dv-simulate').click()
                     expect(page.locator('#dv-verifier-verdict')).to_have_text('Your verifier: ACCEPTED',timeout=60000)

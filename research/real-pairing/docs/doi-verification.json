@@ -1,0 +1,45 @@
+{
+  "checkedUtc": "2026-12-21T11:28:01.418141+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL19785",
+      "catalogRowAtCheck": 44571,
+      "doi": "10.1007/3-540-68339-9_13",
+      "crossrefDoi": "10.1007/3-540-68339-9_13",
+      "title": "Designated Verifier Proofs and Their Applications",
+      "authors": [
+        "Markus Jakobsson",
+        "Kazue Sako",
+        "Russell Impagliazzo"
+      ],
+      "year": 1996,
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Advances in Cryptology — EUROCRYPT ’96",
+      "crossrefPages": "143-154",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-68339-9_13",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-68339-9_13",
+      "editionNote": "The conference volume and Crossref identify EUROCRYPT 1996; Springer’s first-online field says 2001. The citation uses the proceedings year, not that later digitization date. Bibliographic check only, not a certification of local proof research."
+    },
+    {
+      "catalogId": "CL36916",
+      "catalogRowAtCheck": 62437,
+      "doi": "10.1016/j.tcs.2015.12.025",
+      "crossrefDoi": "10.1016/j.tcs.2015.12.025",
+      "title": "A reduction of security notions in designated confirmer signatures",
+      "authors": [
+        "Yingjie Xia",
+        "Xuejiao Liu",
+        "Fubiao Xia",
+        "Guilin Wang"
+      ],
+      "year": 2016,
+      "publisher": "Elsevier BV",
+      "venue": "Theoretical Computer Science",
+      "crossrefPages": "1-20",
+      "officialSource": "https://www.sciencedirect.com/science/article/pii/S030439751501186X",
+      "crossrefSource": "https://api.crossref.org/works/10.1016/j.tcs.2015.12.025",
+      "editionNote": "The DOI identifies the 2016 TCS journal article. Existing candidate-correction and complete-DCS obligations remain open and are not re-reviewed here."
+    }
+  ]
+}

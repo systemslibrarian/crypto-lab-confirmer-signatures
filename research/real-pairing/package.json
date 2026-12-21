@@ -8,14 +8,16 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "build": "vite build",
-    "dev": "vite"
+    "build": "npm run reading:check && vite build",
+    "dev": "vite",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "dependencies": {
     "@noble/curves": "2.4.0"
   },
   "devDependencies": {
-    "vite": "8.3.4",
-    "axe-core": "4.14.0"
+    "axe-core": "4.14.0",
+    "vite": "8.3.7"
   }
 }

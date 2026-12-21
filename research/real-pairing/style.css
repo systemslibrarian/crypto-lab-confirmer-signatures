@@ -19,3 +19,20 @@ button{min-height:46px;border:1px solid var(--line);border-radius:7px;padding:10
 #dv-compare tbody th{font-weight:600;color:var(--ink)}
 #dv-panel .comparison code{display:block;margin-top:10px;color:var(--gold);overflow-wrap:anywhere}
 @media(max-width:600px){#dv-compare{font-size:.7rem}#dv-compare th,#dv-compare td{padding:6px}}
+
+#further-reading, #further-reading * { box-sizing: border-box; }
+#further-reading {
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 { margin-top: 0; }
+#further-reading ul { padding-left: 1.25rem; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: var(--cyan); text-decoration: underline; text-underline-offset: 0.12em; }

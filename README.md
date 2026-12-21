@@ -51,3 +51,14 @@ This repository records the development brief and the cryptographic selection ga
 *One of the proposed exhibits for the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Designated-verifier proof construction.** Markus Jakobsson, Kazue Sako, Russell Impagliazzo. Designated Verifier Proofs and Their Applications. Advances in Cryptology — EUROCRYPT ’96, 1996, pp. 143-154. [doi:10.1007/3-540-68339-9_13](https://doi.org/10.1007/3-540-68339-9_13). The original EUROCRYPT 1996 construction reference used by the designated-verifier chapter.
+- **Designated-confirmer construction reference.** Yingjie Xia, Xuejiao Liu, Fubiao Xia, Guilin Wang. A reduction of security notions in designated confirmer signatures. Theoretical Computer Science, 2016, pp. 1-20. [doi:10.1016/j.tcs.2015.12.025](https://doi.org/10.1016/j.tcs.2015.12.025). The journal article discussed in the repository’s scheme notes. The workbench’s existing experimental scope and open proof obligations remain separate.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `research/real-pairing/src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](research/real-pairing/docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

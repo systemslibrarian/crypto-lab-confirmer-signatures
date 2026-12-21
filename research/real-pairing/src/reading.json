@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Designated-verifier proof construction",
+    "citation": "Markus Jakobsson, Kazue Sako, Russell Impagliazzo. Designated Verifier Proofs and Their Applications. Advances in Cryptology — EUROCRYPT ’96, 1996, pp. 143-154.",
+    "doi": "10.1007/3-540-68339-9_13",
+    "catalogId": "CL19785",
+    "checkedUtc": "2026-12-21",
+    "note": "The original EUROCRYPT 1996 construction reference used by the designated-verifier chapter."
+  },
+  {
+    "label": "Designated-confirmer construction reference",
+    "citation": "Yingjie Xia, Xuejiao Liu, Fubiao Xia, Guilin Wang. A reduction of security notions in designated confirmer signatures. Theoretical Computer Science, 2016, pp. 1-20.",
+    "doi": "10.1016/j.tcs.2015.12.025",
+    "catalogId": "CL36916",
+    "checkedUtc": "2026-12-21",
+    "note": "The journal article discussed in the repository’s scheme notes. The workbench’s existing experimental scope and open proof obligations remain separate."
+  }
+]

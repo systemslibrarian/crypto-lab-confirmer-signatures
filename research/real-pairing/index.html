@@ -15,13 +15,33 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Published construction references already named by the workbench and repository source notes.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Designated-verifier proof construction.</strong> Markus Jakobsson, Kazue Sako, Russell Impagliazzo. Designated Verifier Proofs and Their Applications. Advances in Cryptology — EUROCRYPT ’96, 1996, pp. 143-154. <a href="https://doi.org/10.1007/3-540-68339-9_13" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-68339-9_13</a>. The original EUROCRYPT 1996 construction reference used by the designated-verifier chapter.</li>
-      <li role="listitem"><strong>Designated-confirmer construction reference.</strong> Yingjie Xia, Xuejiao Liu, Fubiao Xia, Guilin Wang. A reduction of security notions in designated confirmer signatures. Theoretical Computer Science, 2016, pp. 1-20. <a href="https://doi.org/10.1016/j.tcs.2015.12.025" target="_blank" rel="noopener noreferrer">doi:10.1016/j.tcs.2015.12.025</a>. The journal article discussed in the repository’s scheme notes. The workbench’s existing experimental scope and open proof obligations remain separate.</li>
+      <li><strong>Original designated confirmer signatures paper.</strong> David Chaum. Designated confirmer signatures. Advances in Cryptology — EUROCRYPT ’94, LNCS 950, 1995, pp. 86-91. <a href="https://doi.org/10.1007/bfb0053427" target="_blank" rel="noopener noreferrer">doi:10.1007/bfb0053427</a>. The paper that introduced designated confirmer signatures, in which a semi-trusted third party, the role Carol plays here, can help a verifier check a signature that the verifier cannot check alone.</li>
+      <li><strong>Unified-verification construction adapted here.</strong> Guilin Wang, Fubiao Xia, Yunlei Zhao. Designated Confirmer Signatures with Unified Verification. Cryptography and Coding (IMACC 2011), 2011, pp. 469-495. <a href="https://doi.org/10.1007/978-3-642-25516-8_28" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-25516-8_28</a>. Proposes confirmer signatures in which the signer and the confirmer run the same protocols to confirm a valid signature or disavow an invalid one, built by encrypting a BLS signature with signed ElGamal; this workbench adapts that construction to the asymmetric BLS12-381 pairing.</li>
+      <li><strong>Original BLS short signature paper.</strong> Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, 2001, pp. 514-532. <a href="https://doi.org/10.1007/3-540-45682-1_30" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45682-1_30</a>. The pairing-based short signature that Alice computes here on BLS12-381 before she encrypts it for Carol.</li>
+      <li><strong>OR proofs of partial knowledge.</strong> Ronald Cramer, Ivan Damgård, Berry Schoenmakers. Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols. Advances in Cryptology — CRYPTO ’94, 1994, pp. 174-187. <a href="https://doi.org/10.1007/3-540-48658-5_19" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48658-5_19</a>. Shows how a prover can prove knowledge of a witness for one of several statements without revealing which one; the confirmation and disavowal proofs here are OR proofs of this kind, which is why Alice and Carol pass the same public check with different keys.</li>
+      <li><strong>Designated-verifier proof construction.</strong> Markus Jakobsson, Kazue Sako, Russell Impagliazzo. Designated Verifier Proofs and Their Applications. Advances in Cryptology — EUROCRYPT ’96, 1996, pp. 143-154. <a href="https://doi.org/10.1007/3-540-68339-9_13" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-68339-9_13</a>. The original EUROCRYPT 1996 construction reference used by the designated-verifier chapter.</li>
+      <li><strong>Designated-confirmer construction reference.</strong> Yingjie Xia, Xuejiao Liu, Fubiao Xia, Guilin Wang. A reduction of security notions in designated confirmer signatures. Theoretical Computer Science, 2016, pp. 1-20. <a href="https://doi.org/10.1016/j.tcs.2015.12.025" target="_blank" rel="noopener noreferrer">doi:10.1016/j.tcs.2015.12.025</a>. The journal article discussed in the repository’s scheme notes. The workbench’s existing experimental scope and open proof obligations remain separate.</li>
+      <li><strong>Attacks on confirmer-signature invisibility.</strong> Fubiao Xia, Guilin Wang, Rui Xue. On the invisibility of designated confirmer signatures. Proceedings of the 6th ACM Symposium on Information, Computer and Communications Security (ASIACCS ’11), 2011, pp. 268-276. <a href="https://doi.org/10.1145/1966913.1966948" target="_blank" rel="noopener noreferrer">doi:10.1145/1966913.1966948</a>. Orders three related notions, invisibility, impersonation and transcript simulatability (the property chapter 4 illustrates with Eve), and gives concrete attacks showing that two published confirmer signature schemes fail invisibility.</li>
+      <li><strong>Subgroup membership checks in pairing groups.</strong> Paulo S. L. M. Barreto, Craig Costello, Rafael Misoczki, Michael Naehrig, Geovandro C. C. F. Pereira, Gustavo Zanon. Subgroup Security in Pairing-Based Cryptography. Progress in Cryptology — LATINCRYPT 2015, 2015, pp. 245-265. <a href="https://doi.org/10.1007/978-3-319-22174-8_14" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-22174-8_14</a>. Proposes subgroup security for pairing-friendly curves and asks when a cheaper test may replace the full membership check on received group elements; this workbench uses the full check, raising β to the group order, the repair for an order-two β that once let a false denial pass.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pairing-gate/">Pairing Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/">ZK Proof Lab</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-frozen-heart/">Frozen Heart</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ring-sign/">Ring Sign</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/">ElGamal Plain</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="wrap"><p>Local calculations · No accounts · No confidential documents</p><p>“So whether you eat or drink or whatever you do, do it all for the glory of God.” — 1 Corinthians 10:31</p></footer><noscript>This experiment needs JavaScript and Web Crypto over HTTPS or localhost.</noscript></body></html>

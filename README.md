@@ -46,19 +46,39 @@ This repository records the development brief and the cryptographic selection ga
 
 **Non-goals for this stage:** claiming designated-confirmer signature correctness, presenting simulated proofs as genuine, deploying *unfinished DCS* as a complete lab, or presenting its research-preview card as approval of the complete scheme. Publishing the explicitly scoped ordinary-signature, symbolic and real-pairing **research previews** is permitted and is not evidence that the full DCS research gate passed.
 
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original designated confirmer signatures paper.** David Chaum. Designated confirmer signatures. Advances in Cryptology — EUROCRYPT ’94, LNCS 950, 1995, pp. 86-91. [doi:10.1007/bfb0053427](https://doi.org/10.1007/bfb0053427). The paper that introduced designated confirmer signatures, in which a semi-trusted third party, the role Carol plays here, can help a verifier check a signature that the verifier cannot check alone.
+- **Unified-verification construction adapted here.** Guilin Wang, Fubiao Xia, Yunlei Zhao. Designated Confirmer Signatures with Unified Verification. Cryptography and Coding (IMACC 2011), 2011, pp. 469-495. [doi:10.1007/978-3-642-25516-8_28](https://doi.org/10.1007/978-3-642-25516-8_28). Proposes confirmer signatures in which the signer and the confirmer run the same protocols to confirm a valid signature or disavow an invalid one, built by encrypting a BLS signature with signed ElGamal; this workbench adapts that construction to the asymmetric BLS12-381 pairing.
+- **Original BLS short signature paper.** Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, 2001, pp. 514-532. [doi:10.1007/3-540-45682-1_30](https://doi.org/10.1007/3-540-45682-1_30). The pairing-based short signature that Alice computes here on BLS12-381 before she encrypts it for Carol.
+- **OR proofs of partial knowledge.** Ronald Cramer, Ivan Damgård, Berry Schoenmakers. Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols. Advances in Cryptology — CRYPTO ’94, 1994, pp. 174-187. [doi:10.1007/3-540-48658-5_19](https://doi.org/10.1007/3-540-48658-5_19). Shows how a prover can prove knowledge of a witness for one of several statements without revealing which one; the confirmation and disavowal proofs here are OR proofs of this kind, which is why Alice and Carol pass the same public check with different keys.
+- **Designated-verifier proof construction.** Markus Jakobsson, Kazue Sako, Russell Impagliazzo. Designated Verifier Proofs and Their Applications. Advances in Cryptology — EUROCRYPT ’96, 1996, pp. 143-154. [doi:10.1007/3-540-68339-9_13](https://doi.org/10.1007/3-540-68339-9_13). The original EUROCRYPT 1996 construction reference used by the designated-verifier chapter.
+- **Designated-confirmer construction reference.** Yingjie Xia, Xuejiao Liu, Fubiao Xia, Guilin Wang. A reduction of security notions in designated confirmer signatures. Theoretical Computer Science, 2016, pp. 1-20. [doi:10.1016/j.tcs.2015.12.025](https://doi.org/10.1016/j.tcs.2015.12.025). The journal article discussed in the repository’s scheme notes. The workbench’s existing experimental scope and open proof obligations remain separate.
+- **Attacks on confirmer-signature invisibility.** Fubiao Xia, Guilin Wang, Rui Xue. On the invisibility of designated confirmer signatures. Proceedings of the 6th ACM Symposium on Information, Computer and Communications Security (ASIACCS ’11), 2011, pp. 268-276. [doi:10.1145/1966913.1966948](https://doi.org/10.1145/1966913.1966948). Orders three related notions, invisibility, impersonation and transcript simulatability (the property chapter 4 illustrates with Eve), and gives concrete attacks showing that two published confirmer signature schemes fail invisibility.
+- **Subgroup membership checks in pairing groups.** Paulo S. L. M. Barreto, Craig Costello, Rafael Misoczki, Michael Naehrig, Geovandro C. C. F. Pereira, Gustavo Zanon. Subgroup Security in Pairing-Based Cryptography. Progress in Cryptology — LATINCRYPT 2015, 2015, pp. 245-265. [doi:10.1007/978-3-319-22174-8_14](https://doi.org/10.1007/978-3-319-22174-8_14). Proposes subgroup security for pairing-friendly curves and asks when a cheaper test may replace the full membership check on received group elements; this workbench uses the full check, raising β to the group order, the repair for an order-two β that once let a false denial pass.
+
+<!-- END GENERATED FURTHER READING -->
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Pairing Gate](https://systemslibrarian.github.io/crypto-lab-pairing-gate/)
+- [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/)
+- [Frozen Heart](https://systemslibrarian.github.io/crypto-lab-frozen-heart/)
+- [Ring Sign](https://systemslibrarian.github.io/crypto-lab-ring-sign/)
+- [ElGamal Plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `research/real-pairing/src/reading.json` and `research/real-pairing/src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](research/real-pairing/docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
 ---
 
 *One of the proposed exhibits for the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
-## Further reading
-
-<!-- BEGIN GENERATED FURTHER READING -->
-
-- **Designated-verifier proof construction.** Markus Jakobsson, Kazue Sako, Russell Impagliazzo. Designated Verifier Proofs and Their Applications. Advances in Cryptology — EUROCRYPT ’96, 1996, pp. 143-154. [doi:10.1007/3-540-68339-9_13](https://doi.org/10.1007/3-540-68339-9_13). The original EUROCRYPT 1996 construction reference used by the designated-verifier chapter.
-- **Designated-confirmer construction reference.** Yingjie Xia, Xuejiao Liu, Fubiao Xia, Guilin Wang. A reduction of security notions in designated confirmer signatures. Theoretical Computer Science, 2016, pp. 1-20. [doi:10.1016/j.tcs.2015.12.025](https://doi.org/10.1016/j.tcs.2015.12.025). The journal article discussed in the repository’s scheme notes. The workbench’s existing experimental scope and open proof obligations remain separate.
-
-<!-- END GENERATED FURTHER READING -->
-
-The page and this list share `research/real-pairing/src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](research/real-pairing/docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

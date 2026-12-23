@@ -13,6 +13,16 @@
     "reading:write": "node scripts/reading-sync.mjs write",
     "reading:check": "node scripts/reading-sync.mjs check"
   },
+  "readingTargets": [
+    {
+      "file": "../../README.md",
+      "format": "markdown"
+    },
+    {
+      "file": "index.html",
+      "format": "html"
+    }
+  ],
   "dependencies": {
     "@noble/curves": "2.4.0"
   },

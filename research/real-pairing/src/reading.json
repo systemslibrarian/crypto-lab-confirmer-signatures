@@ -1,5 +1,37 @@
 [
   {
+    "label": "Original designated confirmer signatures paper",
+    "citation": "David Chaum. Designated confirmer signatures. Advances in Cryptology — EUROCRYPT ’94, LNCS 950, 1995, pp. 86-91.",
+    "doi": "10.1007/bfb0053427",
+    "catalogId": "CL15207",
+    "checkedUtc": "2026-12-23",
+    "note": "The paper that introduced designated confirmer signatures, in which a semi-trusted third party, the role Carol plays here, can help a verifier check a signature that the verifier cannot check alone."
+  },
+  {
+    "label": "Unified-verification construction adapted here",
+    "citation": "Guilin Wang, Fubiao Xia, Yunlei Zhao. Designated Confirmer Signatures with Unified Verification. Cryptography and Coding (IMACC 2011), 2011, pp. 469-495.",
+    "doi": "10.1007/978-3-642-25516-8_28",
+    "catalogId": "EP2011-0182",
+    "checkedUtc": "2026-12-23",
+    "note": "Proposes confirmer signatures in which the signer and the confirmer run the same protocols to confirm a valid signature or disavow an invalid one, built by encrypting a BLS signature with signed ElGamal; this workbench adapts that construction to the asymmetric BLS12-381 pairing."
+  },
+  {
+    "label": "Original BLS short signature paper",
+    "citation": "Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, 2001, pp. 514-532.",
+    "doi": "10.1007/3-540-45682-1_30",
+    "catalogId": "CL15810",
+    "checkedUtc": "2026-12-23",
+    "note": "The pairing-based short signature that Alice computes here on BLS12-381 before she encrypts it for Carol."
+  },
+  {
+    "label": "OR proofs of partial knowledge",
+    "citation": "Ronald Cramer, Ivan Damgård, Berry Schoenmakers. Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols. Advances in Cryptology — CRYPTO ’94, 1994, pp. 174-187.",
+    "doi": "10.1007/3-540-48658-5_19",
+    "catalogId": "CL14904",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows how a prover can prove knowledge of a witness for one of several statements without revealing which one; the confirmation and disavowal proofs here are OR proofs of this kind, which is why Alice and Carol pass the same public check with different keys."
+  },
+  {
     "label": "Designated-verifier proof construction",
     "citation": "Markus Jakobsson, Kazue Sako, Russell Impagliazzo. Designated Verifier Proofs and Their Applications. Advances in Cryptology — EUROCRYPT ’96, 1996, pp. 143-154.",
     "doi": "10.1007/3-540-68339-9_13",
@@ -14,5 +46,21 @@
     "catalogId": "CL36916",
     "checkedUtc": "2026-12-21",
     "note": "The journal article discussed in the repository’s scheme notes. The workbench’s existing experimental scope and open proof obligations remain separate."
+  },
+  {
+    "label": "Attacks on confirmer-signature invisibility",
+    "citation": "Fubiao Xia, Guilin Wang, Rui Xue. On the invisibility of designated confirmer signatures. Proceedings of the 6th ACM Symposium on Information, Computer and Communications Security (ASIACCS ’11), 2011, pp. 268-276.",
+    "doi": "10.1145/1966913.1966948",
+    "catalogId": "CL13058",
+    "checkedUtc": "2026-12-23",
+    "note": "Orders three related notions, invisibility, impersonation and transcript simulatability (the property chapter 4 illustrates with Eve), and gives concrete attacks showing that two published confirmer signature schemes fail invisibility."
+  },
+  {
+    "label": "Subgroup membership checks in pairing groups",
+    "citation": "Paulo S. L. M. Barreto, Craig Costello, Rafael Misoczki, Michael Naehrig, Geovandro C. C. F. Pereira, Gustavo Zanon. Subgroup Security in Pairing-Based Cryptography. Progress in Cryptology — LATINCRYPT 2015, 2015, pp. 245-265.",
+    "doi": "10.1007/978-3-319-22174-8_14",
+    "catalogId": "EP2015-0247",
+    "checkedUtc": "2026-12-23",
+    "note": "Proposes subgroup security for pairing-friendly curves and asks when a cheaper test may replace the full membership check on received group elements; this workbench uses the full check, raising β to the group order, the repair for an order-two β that once let a false denial pass."
   }
 ]

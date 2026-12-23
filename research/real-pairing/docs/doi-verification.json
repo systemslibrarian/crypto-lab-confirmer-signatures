@@ -40,6 +40,115 @@
       "officialSource": "https://www.sciencedirect.com/science/article/pii/S030439751501186X",
       "crossrefSource": "https://api.crossref.org/works/10.1016/j.tcs.2015.12.025",
       "editionNote": "The DOI identifies the 2016 TCS journal article. Existing candidate-correction and complete-DCS obligations remain open and are not re-reviewed here."
+    },
+    {
+      "catalogId": "CL15207",
+      "doi": "10.1007/bfb0053427",
+      "title": "Designated confirmer signatures",
+      "authors": [
+        "David Chaum"
+      ],
+      "year": 1995,
+      "publisher": "Springer Science+Business Media",
+      "venue": "Advances in Cryptology — EUROCRYPT ’94, LNCS 950",
+      "pages": "86-91",
+      "citation": "David Chaum. Designated confirmer signatures. Advances in Cryptology — EUROCRYPT ’94, LNCS 950, 1995, pp. 86-91.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bfb0053427",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this paper; the note rests on its title and on the abstract of Wang, Xia and Zhao (2011), read through OpenAlex work W2949750510, which credits Chaum with introducing designated confirmer signatures and describes the confirmer as a semi-trusted third party.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "EP2011-0182",
+      "doi": "10.1007/978-3-642-25516-8_28",
+      "title": "Designated Confirmer Signatures with Unified Verification",
+      "authors": [
+        "Guilin Wang",
+        "Fubiao Xia",
+        "Yunlei Zhao"
+      ],
+      "year": 2011,
+      "publisher": "Springer Science+Business Media",
+      "venue": "Cryptography and Coding (IMACC 2011)",
+      "pages": "469-495",
+      "citation": "Guilin Wang, Fubiao Xia, Yunlei Zhao. Designated Confirmer Signatures with Unified Verification. Cryptography and Coding (IMACC 2011), 2011, pp. 469-495.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-25516-8_28",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row (ePrint 2011/182). The DOI record in OpenAlex has no abstract; the note follows the abstract of the same paper in OpenAlex work W2949750510 (University of Wollongong repository, same title and authors). research/real-pairing/core.mjs names this paper as its source and describes the Type-3 adaptation.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL15810",
+      "doi": "10.1007/3-540-45682-1_30",
+      "title": "Short Signatures from the Weil Pairing",
+      "authors": [
+        "Dan Boneh",
+        "Ben Lynn",
+        "Hovav Shacham"
+      ],
+      "year": 2001,
+      "publisher": "Springer Science+Business Media",
+      "venue": "Advances in Cryptology — ASIACRYPT 2001",
+      "pages": "514-532",
+      "citation": "Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, 2001, pp. 514-532.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45682-1_30",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this paper; the note keeps to its title, to the Wang, Xia and Zhao abstract (their scheme encrypts Boneh, Lynn and Shacham signatures) and to core.mjs, which computes sigma = xs*H(m) on BLS12-381 G1.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL14904",
+      "doi": "10.1007/3-540-48658-5_19",
+      "title": "Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols",
+      "authors": [
+        "Ronald Cramer",
+        "Ivan Bjerre Damgård",
+        "Berry Schoenmakers"
+      ],
+      "year": 1994,
+      "publisher": "Springer Nature",
+      "venue": "Advances in Cryptology — CRYPTO ’94, LNCS 839",
+      "pages": "174-187",
+      "citation": "Ronald Cramer, Ivan Damgård, Berry Schoenmakers. Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols. Advances in Cryptology — CRYPTO ’94, 1994, pp. 174-187.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48658-5_19",
+      "catalogIdentityStatus": "DOI and title matched the Master Catalog row, which gives no year or authors (the catalog spells Witness-Hiding with a hyphen). OpenAlex gives publication_year 2007 for this chapter, the year of its Springer eBook record; the CRYPTO ’94 proceedings volume (https://api.openalex.org/works/doi:10.1007/3-540-48658-5) has publication_year 1994, the year cited. The DOI record has no abstract; the note follows the abstract of the CWI Quarterly version with the same title and authors (OpenAlex work W2571694663).",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL13058",
+      "doi": "10.1145/1966913.1966948",
+      "title": "On the invisibility of designated confirmer signatures",
+      "authors": [
+        "Fubiao Xia",
+        "Guilin Wang",
+        "Rui Xue"
+      ],
+      "year": 2011,
+      "publisher": "Association for Computing Machinery",
+      "venue": "Proceedings of the 6th ACM Symposium on Information, Computer and Communications Security (ASIACCS ’11)",
+      "pages": "268-276",
+      "citation": "Fubiao Xia, Guilin Wang, Rui Xue. On the invisibility of designated confirmer signatures. Proceedings of the 6th ACM Symposium on Information, Computer and Communications Security (ASIACCS ’11), 2011, pp. 268-276.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1966913.1966948",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. The note follows the abstract in the OpenAlex record.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "EP2015-0247",
+      "doi": "10.1007/978-3-319-22174-8_14",
+      "title": "Subgroup Security in Pairing-Based Cryptography",
+      "authors": [
+        "Paulo S. L. M. Barreto",
+        "Craig Costello",
+        "Rafael Misoczki",
+        "Michael Naehrig",
+        "Geovandro C. C. F. Pereira",
+        "Gustavo H. M. Zanon"
+      ],
+      "year": 2015,
+      "publisher": "Springer Science+Business Media",
+      "venue": "Progress in Cryptology — LATINCRYPT 2015",
+      "pages": "245-265",
+      "citation": "Paulo S. L. M. Barreto, Craig Costello, Rafael Misoczki, Michael Naehrig, Geovandro C. C. F. Pereira, Gustavo Zanon. Subgroup Security in Pairing-Based Cryptography. Progress in Cryptology — LATINCRYPT 2015, 2015, pp. 245-265.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-22174-8_14",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row (ePrint 2015/247). OpenAlex has no abstract for this paper; the note rests on its title and on the abstract of Teruya, A Note on Subgroup Security in Pairing-Based Cryptography (doi:10.1145/3197507.3197514, read through OpenAlex), which summarizes the paper as proposing subgroup security and a cheaper light membership check in place of the full one. The order-two counterexample is recorded in research/real-pairing/DISAVOWAL-PROOF.md.",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }

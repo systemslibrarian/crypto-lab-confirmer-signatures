@@ -83,7 +83,7 @@ button{min-height:46px;border:1px solid var(--line);border-radius:7px;padding:10
 .exhibit-strip-item[aria-current="step"] { border-bottom-color: var(--accent); }
 .exhibit-strip-item[aria-selected="true"] .exhibit-strip-num,
 .exhibit-strip-item[aria-current="step"] .exhibit-strip-num { color: var(--accent); }
-.exhibit-strip-item:disabled { opacity: 1; color: color-mix(in srgb, var(--muted) 55%, var(--surface)); cursor: not-allowed; }
+.exhibit-strip-item:disabled { opacity: 1; color: color-mix(in srgb, var(--muted) 78%, var(--surface)); cursor: not-allowed; }
 .exhibit-strip-item:disabled .exhibit-strip-num { color: inherit; }
 @media (max-width: 760px) {
   .exhibit-strip > ol,
